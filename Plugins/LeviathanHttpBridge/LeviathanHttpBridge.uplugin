@@ -1,0 +1,16 @@
+{
+  "FileVersion": 3,
+  "Version": 1,
+  "VersionName": "1.0",
+  "FriendlyName": "Leviathan HTTP Bridge",
+  "Description": "Generic asynchronous HTTP transport for a configured external service.",
+  "Category": "Networking",
+  "CanContainContent": false,
+  "Modules": [
+    {
+      "Name": "LeviathanHttpBridge",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ]
+}

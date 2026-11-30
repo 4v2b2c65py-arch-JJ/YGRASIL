@@ -135,33 +135,46 @@ namespace VoxelGame.Core
         public void LaunchGodSlayer()
         {
 #if UNITY_EDITOR_WIN || UNITY_STANDALONE_WIN
-            string workspaceRoot = Environment.GetEnvironmentVariable("DENGRAM_ROOT");
-            if (string.IsNullOrWhiteSpace(workspaceRoot))
+            string workspaceRoot = null;
+            string launcherPath = null;
+
+            DirectoryInfo directory = new DirectoryInfo(Application.dataPath);
+            while (directory != null)
             {
-                DirectoryInfo directory = new DirectoryInfo(Application.dataPath);
-                workspaceRoot = directory.Parent?.Parent?.Parent?.FullName;
+                string candidatePath = Path.Combine(directory.FullName, "scripts", "launch-god-slayer.ps1");
+                if (File.Exists(candidatePath))
+                {
+                    workspaceRoot = directory.FullName;
+                    launcherPath = candidatePath;
+                    break;
+                }
+
+                directory = directory.Parent;
             }
 
-            if (string.IsNullOrWhiteSpace(workspaceRoot))
+            if (string.IsNullOrWhiteSpace(launcherPath))
             {
-                Debug.LogError("Could not resolve the DENGRAM workspace. Set the DENGRAM_ROOT environment variable.");
+                workspaceRoot = Environment.GetEnvironmentVariable("DENGRAM_ROOT");
+                if (!string.IsNullOrWhiteSpace(workspaceRoot))
+                {
+                    launcherPath = Path.Combine(workspaceRoot, "scripts", "launch-god-slayer.ps1");
+                }
+            }
+
+            if (string.IsNullOrWhiteSpace(launcherPath) || !File.Exists(launcherPath))
+            {
+                Debug.LogError("Could not find scripts/launch-god-slayer.ps1. Set DENGRAM_ROOT to the repository root.");
                 return;
             }
 
-            string launcherPath = Path.Combine(workspaceRoot, "scripts", "launch-god-slayer.ps1");
-            if (!File.Exists(launcherPath))
-            {
-                Debug.LogError($"Unreal launcher script was not found at '{launcherPath}'.");
-                return;
-            }
-
-            string arguments = "-NoProfile -File \"" + launcherPath.Replace("\"", "\\\"") + "\"";
+            string arguments = "-NoProfile -ExecutionPolicy Bypass -File \"" + launcherPath + "\"";
             System.Diagnostics.ProcessStartInfo startInfo = new System.Diagnostics.ProcessStartInfo
             {
                 FileName = "powershell.exe",
                 Arguments = arguments,
                 UseShellExecute = false,
-                CreateNoWindow = false
+                CreateNoWindow = false,
+                WorkingDirectory = workspaceRoot
             };
 
             try

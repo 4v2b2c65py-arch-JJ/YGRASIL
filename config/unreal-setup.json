@@ -1,0 +1,14 @@
+{
+  "ProjectName": "GodSlayer",
+  "ProjectPath": "..\\Unreal\\GodSlayer\\GodSlayer.uproject",
+  "TemplateName": "TP_ThirdPerson",
+  "TemplatePath": "",
+  "EngineVersion": "",
+  "EngineRoot": "",
+  "PluginName": "LeviathanHttpBridge",
+  "PluginPath": "..\\Plugins\\LeviathanHttpBridge",
+  "PackagePlatform": "Win64",
+  "BuildConfiguration": "Development",
+  "Map": "",
+  "ArchiveDirectory": "..\\Builds\\GodSlayer"
+}
