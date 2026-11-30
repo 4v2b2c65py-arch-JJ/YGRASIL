@@ -8,6 +8,7 @@ namespace VoxelGame.Input
         public InputLocker inputLocker = new();
         public InputValue<float> Fire;
         public InputValue<float> FireAlt;
+        public InputValue<float> Compost;
         public InputValue<float> Jump;
         public InputValue<float> Run;
         public InputValue<float> Escape;
@@ -19,6 +20,7 @@ namespace VoxelGame.Input
         {
             Fire = new InputValue<float>(inputLocker);
             FireAlt = new InputValue<float>(inputLocker);
+            Compost = new InputValue<float>(inputLocker);
             Jump = new InputValue<float>(inputLocker);
             Run = new InputValue<float>(inputLocker);
 

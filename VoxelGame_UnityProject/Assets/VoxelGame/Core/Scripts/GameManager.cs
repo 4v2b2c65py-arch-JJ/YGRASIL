@@ -18,9 +18,18 @@ namespace VoxelGame.Core
 
         [SerializeField] private GameObject player;
 
+        private MiningObjective miningObjective;
+
         private void Start()
         {
             isGame = true;
+
+            miningObjective = gameObject.AddComponent<MiningObjective>();
+            chunkSystem.OnVoxelDestroyed.AddListener(miningObjective.OnVoxelDestroyed);
+
+            CompostSystem compostSystem = gameObject.AddComponent<CompostSystem>();
+            GameObject mainCamera = GameObject.FindGameObjectWithTag("MainCamera");
+            compostSystem.Initialize(inputs, chunkSystem, mainCamera != null ? mainCamera.transform : null);
 
             inputs.PlayerInputs.Escape.OnStarted.AddListener(() => SetGameState(!isGame));
             inputs.PlayerInputs.Inventory.OnStarted.AddListener(SwitchInventory);
@@ -41,6 +50,12 @@ namespace VoxelGame.Core
 
             if (player)
                 StartCoroutine(PlacePlayer());
+        }
+
+        private void OnDestroy()
+        {
+            if (chunkSystem != null && miningObjective != null)
+                chunkSystem.OnVoxelDestroyed.RemoveListener(miningObjective.OnVoxelDestroyed);
         }
 
         IEnumerator PlacePlayer()

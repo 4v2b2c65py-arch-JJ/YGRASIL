@@ -9,6 +9,7 @@ namespace VoxelGame.Input.BaseInput
         {
             BindInput(playerInput.actions.FindAction("Fire"), playerInputs.Fire);
             BindInput(playerInput.actions.FindAction("FireAlt"), playerInputs.FireAlt);
+            BindInput(playerInput.actions.FindAction("Compost"), playerInputs.Compost);
             BindInput(playerInput.actions.FindAction("Jump"), playerInputs.Jump);
             BindInput(playerInput.actions.FindAction("Run"), playerInputs.Run);
             BindInput(playerInput.actions.FindAction("Escape"), playerInputs.Escape);
